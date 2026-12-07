@@ -907,6 +907,30 @@ img{font-size:0;color:transparent}
   .hero-visual .hv-frame{clip-path:inset(0)}
   .hero-sub,.hero-cta,.hero-meta,.hv-card{opacity:1;transform:none}
 }
+
+/* ===== Header icon spacing fix — 2026-12-07 =====
+   Problem (measured at 390px): the 3 header icon buttons had only a 2px gap
+   (centres 40px apart) so search / wishlist / bag read as one stuck cluster,
+   and .hdr-acts had no margin-left:auto, so the cluster sat 45px short of the
+   right edge with dead space after the bag. Fix: push the cluster to the right
+   edge, open the gaps, and shrink logo/buttons slightly to pay for the space. */
+@media (max-width:900px){
+  .hdr-acts{margin-left:auto;gap:8px}
+}
+@media (max-width:560px){
+  .hdr-top{gap:6px}
+  .logo{gap:8px}
+  .logo-mark{width:30px;height:30px}
+  .logo-word{font-size:17px}
+  .logo-word small{font-size:7px;letter-spacing:.26em}
+  .hact,.burger{width:36px;height:36px}
+  .hdr-acts{gap:10px}
+  .hact .bdg{top:1px;right:0}
+}
+@media (max-width:380px){
+  .logo-word small{font-size:6.5px;letter-spacing:.22em}
+  .hdr-acts{gap:8px}
+}
 </style>
 </head>
 <body>
